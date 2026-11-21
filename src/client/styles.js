@@ -775,25 +775,17 @@ const CSS = `
 .dpc-notice .dpc-close { width: 24px; height: 24px; border-radius: 7px; font-size: 13px; line-height: 1; }
 
 /* -------------------------------------------------- follow-up suggestions */
-.dpc-followups {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  margin: 0 16px 8px;
-  padding: 8px 10px 8px 12px;
-  border: 1px solid var(--dpc-line);
-  border-radius: var(--dpc-r-md, 12px);
-  background: var(--dpc-surface, #ffffff);
-  box-shadow: var(--dpc-shadow-1, 0 1px 2px rgb(0 0 0 / 6%));
-  color: var(--dpc-fg);
-  font-size: 12.5px;
-  animation: dpc-rise 200ms var(--dpc-ease);
+.dpc-panel.dpc-followups {
+  background: color-mix(in srgb, var(--dpc-accent) 6%, var(--dpc-surface));
 }
-.dpc-followups-head { display: flex; align-items: center; gap: 6px; min-height: 20px; }
-.dpc-followups-mark { display: inline-flex; align-items: center; gap: 2px; color: var(--dpc-accent); }
+.dpc-followups-inner { gap: 12px; }
+.dpc-followups-head { gap: 10px; }
+.dpc-followups-mark { position: relative; flex: 0 0 auto; }
 .dpc-followups-mark svg { animation: dpc-drift 3.2s var(--dpc-ease) infinite; }
 .dpc-followups-spark {
+  position: absolute;
+  top: 5px;
+  right: 4px;
   width: 3px;
   height: 3px;
   border-radius: 50%;
@@ -801,32 +793,33 @@ const CSS = `
   opacity: .55;
   animation: dpc-twinkle 2.4s ease-in-out infinite;
 }
-.dpc-followups-spark:nth-of-type(2) { width: 2px; height: 2px; animation-delay: .7s; }
-.dpc-followups-label { color: var(--dpc-fg-3); font-size: 11.5px; white-space: nowrap; }
-.dpc-followups-head .dpc-close { width: 24px; height: 24px; border-radius: 7px; font-size: 13px; line-height: 1; margin-left: auto; }
-.dpc-followups-list { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.dpc-followups-option {
+.dpc-followups-spark:nth-of-type(2) { top: auto; right: auto; bottom: 5px; left: 4px; width: 2px; height: 2px; animation-delay: .7s; }
+.dpc-followups-label { color: var(--dpc-fg); }
+.dpc-followups-head .dpc-meta { white-space: normal; }
+.dpc-followups-head .dpc-close { flex: 0 0 auto; margin-left: auto; }
+.dpc-followups-list { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.dpc-followups .dpc-followups-option {
   display: flex;
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 28px;
-  padding: 4px 8px;
-  border: 0;
-  border-radius: var(--dpc-r-sm, 10px);
-  background: transparent;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--dpc-accent-line);
+  border-radius: var(--dpc-r-sm);
+  background: color-mix(in srgb, var(--dpc-surface) 76%, transparent);
   color: var(--dpc-fg-2);
   font: inherit;
-  font-size: 12.5px;
-  line-height: 1.4;
+  font-size: 13px;
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
   transition: background 140ms var(--dpc-ease), color 140ms var(--dpc-ease);
 }
-.dpc-followups-option:hover { background: var(--dpc-surface-2); color: var(--dpc-fg); }
-.dpc-followups-option[data-selected='true'] { background: var(--dpc-accent-soft); color: var(--dpc-fg); }
-.dpc-followups-option:focus-visible { outline: 2px solid var(--dpc-ring, var(--dpc-accent)); outline-offset: 1px; }
-.dpc-followups-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dpc-followups .dpc-followups-option:hover { background: var(--dpc-accent-soft); color: var(--dpc-fg); border-color: var(--dpc-accent); }
+.dpc-followups .dpc-followups-option[data-selected='true'] { background: var(--dpc-accent-soft); color: var(--dpc-accent); border-color: var(--dpc-accent); box-shadow: inset 0 0 0 1px var(--dpc-accent-line); }
+.dpc-followups-option:focus-visible { outline: none; box-shadow: var(--dpc-ring); }
+.dpc-followups-text { flex: 1 1 auto; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .dpc-followups-radio {
   flex: none;
   display: inline-flex;
@@ -915,7 +908,10 @@ function injectStyles(doc) {
   const existing = typeof target.querySelector === 'function'
     ? target.querySelector('style[data-dsh-prompt-craft="styles"]')
     : null;
-  if (existing) return;
+  if (existing) {
+    if (existing.textContent !== CSS) existing.textContent = CSS;
+    return;
+  }
   const tag = target.createElement('style');
   tag.setAttribute('data-dsh-prompt-craft', 'styles');
   tag.textContent = CSS;

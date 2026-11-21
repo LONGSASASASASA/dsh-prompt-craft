@@ -158,7 +158,7 @@ function FollowupBar(props) {
         role: 'radio',
         'aria-checked': lit ? 'true' : 'false',
         'data-selected': lit ? 'true' : 'false',
-        className: 'dpc-followups-option',
+        className: 'dpc-chip dpc-followups-option',
         title: text,
         onClick: function select() {
           choose(index, text);
@@ -172,37 +172,44 @@ function FollowupBar(props) {
   return h(
     'div',
     {
-      className: 'dpc-followups',
+      className: 'dpc-panel dpc-followups',
       role: 'group',
       'aria-label': t('followups.title'),
       ref: barRef,
     },
     h(
       'div',
-      { className: 'dpc-followups-head' },
+      { className: 'dpc-panel-inner dpc-followups-inner' },
       h(
-        'span',
-        { className: 'dpc-followups-mark', 'aria-hidden': 'true' },
-        h(icons.SparkleLines, { size: 14 }),
-        h('span', { className: 'dpc-followups-spark' }),
-        h('span', { className: 'dpc-followups-spark' }),
-      ),
-      h('span', { className: 'dpc-followups-label' }, t('followups.title')),
-      h(
-        'button',
-        {
-          type: 'button',
-          className: 'dpc-btn dpc-close',
-          title: t('followups.close'),
-          'aria-label': t('followups.close'),
-          onClick: function dismiss() {
-            actions.clearFollowups(sessionId);
+        'div',
+        { className: 'dpc-head dpc-followups-head' },
+        h(
+          'span',
+          { className: 'dpc-mark dpc-followups-mark', 'aria-hidden': 'true' },
+          h(icons.SparkleLines, { size: 14 }),
+          h('span', { className: 'dpc-followups-spark' }),
+          h('span', { className: 'dpc-followups-spark' }),
+        ),
+        h('div', { className: 'dpc-head-main' },
+          h('span', { className: 'dpc-title dpc-followups-label' }, t('followups.title')),
+          h('span', { className: 'dpc-meta' }, t('followups.hint')),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'dpc-btn dpc-close',
+            title: t('followups.close'),
+            'aria-label': t('followups.close'),
+            onClick: function dismiss() {
+              actions.clearFollowups(sessionId);
+            },
           },
-        },
-        h('span', { 'aria-hidden': 'true' }, '\u00d7'),
+          h('span', { 'aria-hidden': 'true' }, '\u00d7'),
+        ),
       ),
+      h('div', { className: 'dpc-followups-list', role: 'radiogroup', 'aria-label': t('followups.title') }, rows),
     ),
-    h('div', { className: 'dpc-followups-list', role: 'radiogroup', 'aria-label': t('followups.title') }, rows),
   );
 }
 

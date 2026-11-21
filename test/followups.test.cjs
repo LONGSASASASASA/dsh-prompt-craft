@@ -339,14 +339,16 @@ test('FollowupBar renders radio rows under the animated label', () => {
   });
   assert.ok(tree, 'strip renders when options exist');
   assert.equal(tree.type, 'div');
-  assert.equal(tree.props.className, 'dpc-followups');
+  assert.equal(tree.props.className, 'dpc-panel dpc-followups');
+  assert.ok(findNode(tree, (node) => node.props && node.props.className === 'dpc-panel-inner dpc-followups-inner'));
+  assert.match(textOf(tree), /不会自动发送/);
   assert.equal(tree.props.role, 'group');
   assert.equal(tree.props['aria-label'], '接下来可以');
 
-  const head = findNode(tree, (node) => node.props && node.props.className === 'dpc-followups-head');
+  const head = findNode(tree, (node) => node.props && node.props.className === 'dpc-head dpc-followups-head');
   assert.ok(head, 'header row exists');
   assert.match(textOf(head), /接下来可以/);
-  const mark = findNode(head, (node) => node.props && node.props.className === 'dpc-followups-mark');
+  const mark = findNode(head, (node) => node.props && node.props.className === 'dpc-mark dpc-followups-mark');
   assert.ok(mark, 'animated icon cluster sits above the options');
   assert.equal(mark.props['aria-hidden'], 'true');
   let sparks = 0;
