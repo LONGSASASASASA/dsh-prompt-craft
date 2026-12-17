@@ -1,6 +1,6 @@
 # 改写规则（可溯源）
 
-`dsh-prompt-craft` 的每次增强都会把下面 14 条规则注入系统提示，并要求模型在 `rationale` 字段里**引用它实际使用的规则 id**。因此每条规则、每处改动都能追到来源。
+`dsh-prompt-craft` 把下面 14 条规则作为公开经验档案保留，并要求模型在 `rationale` 字段里**引用它实际使用的规则 id**（可为空）。当前版本只在系统提示中注入少量表达规则（见下节），其余规则不代表每次强制使用。
 
 规则 id 是稳定契约：模型输出、面板展示、测试都按 id 引用；新增规则只追加 id，不改旧 id。
 
@@ -27,13 +27,13 @@
 
 ## 规则如何进入一次增强
 
-1. 宿主把上表以 `R1 … R14`（id + 英文规则 + 落地指引）注入 system prompt（`src/host/rules.cjs` 的 `rulesBlock`）。
-2. 模型的输出协议包含 `rationale: [{ change, rules: [\"R1\",\"R5\"] }]`（最多 6 条，每条最多 3 个 id）。
+1. 当前版本（0.7.0）只把 `R9`、`R13` 两条表达经验注入 system prompt（`src/host/rules.cjs` 的 `rulesBlock`）；`R2` 等具体化规则与方向级目标大纲相冲，不再注入。其余规则仅保留为可追溯的公开经验，不强制引用。
+2. 模型的输出协议包含 `rationale: [{ change, rules: ["R9","R13"] }]`（最多 6 条，每条最多 3 个 id），可以为空。
 3. 解析层（`src/host/rules.cjs` 的 `clampRationale`）只保留真实存在的 id；面板在结果里展示「改动依据」，每个 id 悬停显示对应规则的中英文标题。
 4. 规则的单一事实源是 `src/protocol.cjs` 的 `RULES`（id / 标题 / 来源链接），宿主与客户端共用，避免两边漂移。
 
 ## 判定与验证
 
-- 规则 id 与标题在 `test/protocol.test.cjs` 里锁定，`rulesBlock` 必须包含全部 id 与指引（`test/rules.test.cjs`）。
+- 规则 id 与标题在 `test/protocol.test.cjs` 里锁定；`test/rules.test.cjs` 锁定 `rulesBlock` 只注入 R9、R13（不注入 R2/R5/R6），并允许 `rationale` 为空。
 - `rationale` 的形状、上限、非法 id 过滤由 `test/parse-output.test.cjs` 覆盖；面板展示由 `test/client-bundle.test.cjs` 覆盖。
 - 端到端验收：真实模型返回的 `rationale` 中每个 id 都能在本表找到同行来源；改写后的 prompt 与实际 diff 一致（不是事后解释）。

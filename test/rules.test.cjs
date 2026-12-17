@@ -29,7 +29,7 @@ test('公开经验按需引用，不强制编码流程', () => {
  const block = rulesBlock('general');
  assert.match(block,/仅在不增加用户要求时适用/);
  assert.doesNotMatch(block,/R5 |R6 |coding agent/);
- assert.match(rulesBlock('code'),/R2 /);
+ assert.doesNotMatch(rulesBlock('code'),/R2 |R5 |R6 /);
 });
 
 test('clampRationale keeps only citations of real rules', () => {

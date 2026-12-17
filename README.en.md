@@ -6,6 +6,8 @@
 
 [中文](./README.md)
 
+> **Current behaviour (v0.7.0):** the default strength turns the draft into a short outline — one **goal** line plus 2–4 direction-level **second-level goals** (never a detailed how-to). Light polish and “polish only” keep the draft's natural wording. The English sections below are historical (v0.4.0) and predate this behaviour; see the [Chinese README](./README.md) for the current description.
+
 ## What it looks like
 
 The ✨ button in the composer tool row (just left of the model picker), lit up when there is a draft:

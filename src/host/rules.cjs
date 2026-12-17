@@ -35,8 +35,8 @@ const GUIDANCE = {
  * @returns {string}
  */
 function rulesBlock(scenario) {
-  // 规则只约束表达，不再把所有任务变成编码任务书。
-  const ids = scenario === 'code' ? ['R2', 'R9', 'R13'] : ['R9', 'R13'];
+  // 规则只约束表达；R2（点名文件）等具体化规则与方向级目标大纲相冲，不注入。
+  const ids = ['R9', 'R13'];
   return '以下经验仅在不增加用户要求时适用；不强制引用，rationale 可为空。\n' + ids.map((id) => id + ' ' + RULES.find((rule) => rule.id === id).zh).join('\n');
 }
 

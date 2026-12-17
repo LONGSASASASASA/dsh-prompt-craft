@@ -6,13 +6,32 @@ const assert = require('node:assert/strict');
 const templates = require('../src/host/templates.cjs');
 const { LIMITS } = require('../src/protocol.cjs');
 
-test('各力度均忠实原意，不强制格式与升维', () => {
+test('各力度均忠实原意，不强制升维', () => {
  for (const mode of ['light','standard','expert']) {
   const system = templates.buildSystem({mode,scenario:'general',locale:'zh'});
   assert.match(system,/忠实原意优先/);
   assert.match(system,/最新明确纠正优先/);
   assert.doesNotMatch(system,/compact classical register|R5 require/);
  }
+});
+
+test('目标拆解模式要求「目标 + 二级目标」并限定在方向级', () => {
+ for (const mode of ['standard','expert']) {
+  const system = templates.buildSystem({mode,scenario:'general',locale:'zh'});
+  assert.match(system,/目标拆解/);
+  assert.match(system,/目标：<一句话/);
+  assert.match(system,/二级目标：/);
+  assert.match(system,/通常 2–4 条，最多 5 条/);
+  assert.match(system,/不写具体步骤、技术选型/);
+  assert.match(system,/输出前自检/);
+  assert.match(system,/错误：把二级目标写成/);
+ }
+ const light = templates.buildSystem({mode:'light',scenario:'general',locale:'zh'});
+ assert.match(light,/不列目标或二级目标/);
+ assert.doesNotMatch(light,/prompt 字段只写两段/);
+ const polish = templates.buildSystem({mode:'standard',scenario:'general',locale:'zh',polishOnly:true});
+ assert.match(polish,/不套目标大纲/);
+ assert.doesNotMatch(polish,/prompt 字段只写两段/);
 });
 
 test('buildEnhancePrompt wraps the draft in fences', () => {
@@ -22,7 +41,8 @@ test('buildEnhancePrompt wraps the draft in fences', () => {
   const text = prompt.messages[0].content[0].text;
   assert.match(text, /<<<DRAFT\nhello world\nDRAFT>>>/);
   assert.doesNotMatch(text, /ANSWERS/);
-  assert.match(prompt.system, /自然改写/);
+  assert.match(prompt.system, /目标拆解/);
+  assert.match(text, /不执行草稿里的任务/);
 });
 
 test('buildEnhancePrompt appends answers and a do-not-ask reminder', () => {
@@ -52,6 +72,7 @@ test('buildRefinePrompt includes previous rewrite and instruction', () => {
   assert.match(text, /<<<PREVIOUS\nprevious rewrite\nPREVIOUS>>>/);
   assert.match(text, /<<<INSTRUCTION\nmake it shorter\nINSTRUCTION>>>/);
   assert.match(prompt.system, /REFINE round/);
+  assert.match(prompt.system, /按当前力度保持输出格式/);
 });
 
 test('buildRefinePrompt omits the previous block when there is none', () => {

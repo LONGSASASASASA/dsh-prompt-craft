@@ -1,7 +1,7 @@
 {
   "name": "dsh-prompt-craft",
-  "version": "0.6.0",
-  "description": "忠实原意的提示词增强：明确需求直接改写，关键歧义逐轮澄清；支持对比、分段应用和撤销。",
+  "version": "0.7.0",
+  "description": "把草稿整理成目标 + 二级目标的方向大纲：只把握方向、不写具体做法，关键歧义逐轮澄清；支持对比、分段应用和撤销。",
   "type": "commonjs",
   "main": "./lib/host/index.cjs",
   "exports": {

@@ -10,7 +10,7 @@
 
 const ZH = {
   'button.label': '增强提示词',
-  'button.tooltip': '忠实原意地改写；关键歧义先问，对比后再应用',
+  'button.tooltip': '把草稿整理成目标 + 二级目标；关键歧义先问，对比后再应用',
   'button.empty': '先写点内容再增强',
 
   'panel.title': '提示词增强',
@@ -20,11 +20,11 @@ const ZH = {
 
   'mode.label': '力度',
   'mode.light': '轻改',
-  'mode.standard': '自然改写',
-  'mode.expert': '细致梳理',
+  'mode.standard': '目标拆解',
+  'mode.expert': '细致拆解',
   'mode.light.hint': '保留口吻，只改明显不顺的表达',
-  'mode.standard.hint': '不扩范围，把原意说清楚',
-  'mode.expert.hint': '梳理已有要求，重要歧义先问',
+  'mode.standard.hint': '列出目标，拆成二级目标；只把握方向，不写具体做法',
+  'mode.expert.hint': '同样的目标大纲，额外梳理约束与冲突，重要歧义先问',
 
   'scenario.label': '场景',
   'scenario.auto': '自动',
@@ -155,7 +155,7 @@ const ZH = {
 
 const EN = {
   'button.label': 'Enhance prompt',
-  'button.tooltip': 'Rewrite the draft around its real goal: diff preview, per-section accept',
+  'button.tooltip': 'Turn the draft into a goal and second-level goals: clarify first, preview the diff, apply what you want',
   'button.empty': 'Write something first',
 
   'panel.title': 'Prompt enhancement',
@@ -165,11 +165,11 @@ const EN = {
 
   'mode.label': 'Strength',
   'mode.light': 'Light',
-  'mode.standard': 'Goal-first',
-  'mode.expert': 'Elevated',
-  'mode.light.hint': 'Tidy wording, make the goal explicit',
-  'mode.standard.hint': 'Rewrite around the outcome you actually want',
-  'mode.expert.hint': 'Outcome, success criteria, boundaries and trade-offs',
+  'mode.standard': 'Goal outline',
+  'mode.expert': 'Careful outline',
+  'mode.light.hint': 'Keep your tone; tidy only clearly awkward wording',
+  'mode.standard.hint': 'List the goal and break it into direction-level subgoals',
+  'mode.expert.hint': 'Same outline, plus explicit constraints and conflict checks',
 
   'scenario.label': 'Scenario',
   'scenario.auto': 'Auto',

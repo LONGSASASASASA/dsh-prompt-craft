@@ -34,12 +34,26 @@ fill-only). Published: https://github.com/LONGSASASASASA/dsh-prompt-craft
 - Client toggle: Settings → 附带对话上下文 (includeContext, default on); the request
   carries withContext, and meta.contextMessages reports how many travelled.
 
+## Goal outline contract (0.7.0)
+
+- `standard` (目标拆解, default) and `expert` (细致拆解) return the `prompt`
+  field as two sections: `目标：...` then `二级目标：` with 2–4 numbered items
+  (max 5; 1 allowed when the draft has a single direction). Direction-level
+  only: no steps, tech choices, filenames, parameters, acceptance checklists or
+  output format unless the user explicitly asked for detail.
+- `light` (轻改) and `polishOnly` (仅润色原文) stay natural-language polish and
+  must not use the outline. The JSON shape is unchanged: `goal` is the
+  one-line main goal; `prompt` carries the outline.
+- Do not reintroduce prompt-optimizer's Role/Profile/Skills/Rules/Workflows
+  skeleton or fixed quotas. The contract and contrast example live in
+  `src/host/templates.cjs`; `test/templates.test.cjs` locks it.
+
 ## Build and test
 
 ```sh
 npm run build   # esbuild: src/client/index.js -> lib/client.js (ModuleLoader wrapper), copies src/host + protocol
 npm run check   # byte-compares lib/ with src/ (fails on drift)
-node --test "test/**/*.test.cjs"   # 154 tests; a directory argument fails on Node 24
+node --test "test/**/*.test.cjs"   # 185 tests; a directory argument fails on Node 24
 ```
 
 `lib/` is committed on purpose so `github:` installs work without a build step.
